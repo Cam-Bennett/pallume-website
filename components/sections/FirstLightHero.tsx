@@ -7,11 +7,24 @@ type Props = {
   wordmark: string;
   imageAlt: string;
   wordmarkClassName?: string;
+  imageSrc?: string;
+  focus?: string;
+  ground?: string;
 };
+
+// "#RRGGBB" to "r,g,b" for the gradient stops.
+function rgb(hex: string) {
+  const n = parseInt(hex.slice(1), 16);
+  return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
+}
 
 // Pinned hero: the image zooms toward the horizon glow as the visitor scrolls,
 // and the wordmark fades out. Visitors with reduced motion get a still frame.
-export default function FirstLightHero({ wordmark, imageAlt, wordmarkClassName = "font-serif" }: Props) {
+export default function FirstLightHero({ wordmark, imageAlt, wordmarkClassName = "font-serif",
+  imageSrc = "/images/hero-first-light.jpg",
+  focus = "50% 42%",
+  ground = "#0A1120",
+}: Props) {
   const trackRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
@@ -52,25 +65,25 @@ export default function FirstLightHero({ wordmark, imageAlt, wordmarkClassName =
   }, []);
 
   return (
-    <div ref={trackRef} style={{ height: "220vh", position: "relative", background: "#0A1120" }}>
+    <div ref={trackRef} style={{ height: "220vh", position: "relative", background: ground }}>
       <div style={{ position: "sticky", top: 0, height: "100vh", overflow: "hidden" }}>
         <div
           ref={imageRef}
           style={{
             position: "absolute",
             inset: 0,
-            transformOrigin: "50% 42%",
+            transformOrigin: focus,
             willChange: "transform",
           }}
         >
           <Image
-            src="/images/hero-first-light.jpg"
+            src={imageSrc}
             alt={imageAlt}
             fill
             priority
             quality={90}
             sizes="100vw"
-            style={{ objectFit: "cover", objectPosition: "50% 42%" }}
+            style={{ objectFit: "cover", objectPosition: focus }}
           />
         </div>
 
@@ -81,7 +94,7 @@ export default function FirstLightHero({ wordmark, imageAlt, wordmarkClassName =
             position: "absolute",
             inset: 0,
             background:
-              "linear-gradient(to bottom, rgba(10,17,32,0.45) 0%, rgba(10,17,32,0) 38%, rgba(10,17,32,0) 72%, #0A1120 100%)",
+              `linear-gradient(to bottom, rgba(${rgb(ground)},0.45) 0%, rgba(${rgb(ground)},0) 38%, rgba(${rgb(ground)},0) 72%, ${ground} 100%)`,
           }}
         />
 
