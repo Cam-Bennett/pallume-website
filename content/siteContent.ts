@@ -1593,7 +1593,8 @@ export const setupPage = {
       groups: [
         {
           steps: [
-            "In Claude, click **+ New**, then the folder button under the typing box, then **Open folder**.",
+            "In Claude, click the Code symbol **</>** at the top left, above the left sidebar.",
+            "Click **+ New**, then the folder button under the typing box, then **Open folder**.",
             "Click **Documents**, double-click **Overwatch**, click **Open**.",
             "Copy the line below, paste it (Command-V), press **Return**.",
           ],
