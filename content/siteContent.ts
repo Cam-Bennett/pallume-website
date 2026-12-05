@@ -1593,18 +1593,28 @@ export const setupPage = {
       groups: [
         {
           steps: [
-            "In Claude, click the Code symbol **</>** at the top left, above the left sidebar.",
-            "Click **+ New**, then the folder button under the typing box, then **Open folder**.",
-            "Click **Documents**, double-click **Overwatch**, click **Open**.",
-            "Copy the line below, paste it (Command-V), press **Return**.",
+            "In Claude, click the Code symbol **</>** at the top left, above the left sidebar. You see **+ New** at the top left.",
+            "Click **+ New**. A new session opens with an empty typing box.",
+            "Click the folder button under the typing box. A short list opens.",
+            "Click **Open folder**. A folder window opens.",
+            "Click **Documents** on the left of that window. The window shows your Documents folder.",
+            "Double-click **Overwatch**. The window shows what is inside Overwatch.",
+            "Click **Open**. The folder button under the typing box now says **Overwatch**.",
+            "Click **Copy** on the line below. The button says **Copied**.",
           ],
           copy: "step2",
         },
+        {
+          steps: [
+            "Click in the typing box in Claude. Press Command-V. The line shows in the box.",
+            "Press **Return**.",
+          ],
+        },
       ],
       slots: [
-        { kind: "Video", id: "V5, Mac", shows: "The folder button path: + New, the folder button, Open folder, Documents, double-click Overwatch, Open, copy the line from this page, paste, Return, and 'Overwatch is ready.' Includes a 4-second cut of the older layout with the buttons above the box." },
         { kind: "Image", id: "S5, Mac", shows: "The folder window inside Overwatch (title reads Overwatch, Open circled), beside the wrong state: the window on Documents with nothing selected." },
       ],
+      done: "**Done when** the answer begins: Overwatch is ready.",
       camden: [],
       ifNot: [
         "Still wrong? Send a message through {{contact}} and say which step you're on.",
