@@ -81,6 +81,7 @@ export default function WebinarPage() {
                 {w.buy.label}
               </a>
             </p>
+            <p className={styles.needs}>{w.buy.note}</p>
             <div className={`${styles.card} ${styles.priceCta}`}>
               <WebinarSignup />
             </div>

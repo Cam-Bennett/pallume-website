@@ -1163,7 +1163,7 @@ export const site2026 = {
     ],
     price: "Overwatch is $495, one time.",
     // Sandbox Buy button (Camden 12/05/2026 6:14 PM; label "Buy Overwatch" approved 6:16 PM, router 7): a Stripe sandbox Payment Link for the live-site test purchase on 12/06/2026. Swap for the live link before real sales.
-    buy: { label: "Buy Overwatch", url: "https://buy.stripe.com/test_00wbJ0bje45h1gE4MEbfO00" },
+    buy: { label: "Buy Overwatch", note: "Your key and setup steps arrive by email within minutes. 21 days to ask for your money back, no conditions.", url: "https://buy.stripe.com/test_00wbJ0bje45h1gE4MEbfO00" },
     // Shown only once a date is set (item 5 recommendation; D-212's reason).
     discount: "Everyone who signs up gets a discount code, with a time limit.",
     questionsLabel: "Short questions",
