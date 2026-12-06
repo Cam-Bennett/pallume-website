@@ -82,6 +82,7 @@ export default function WebinarPage() {
               </a>
             </p>
             <p className={styles.needs}>{w.buy.note}</p>
+            <p className={styles.needs}>{w.buy.webinarPointer}</p>
             <div className={`${styles.card} ${styles.priceCta}`}>
               <WebinarSignup />
             </div>
