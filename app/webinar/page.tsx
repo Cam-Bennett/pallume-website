@@ -75,6 +75,12 @@ export default function WebinarPage() {
           <div className={styles.wrap}>
             <hr className={styles.goldRule} style={{ margin: "0 auto 40px" }} />
             <p className={styles.price}>{w.price}</p>
+            <p className={styles.needs}>{w.needs[0]}</p>
+            <p>
+              <a className={styles.button} href={w.buy.url} style={{ display: "inline-block", textAlign: "center", textDecoration: "none" }}>
+                {w.buy.label}
+              </a>
+            </p>
             <div className={`${styles.card} ${styles.priceCta}`}>
               <WebinarSignup />
             </div>
