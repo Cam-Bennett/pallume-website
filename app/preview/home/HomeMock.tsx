@@ -33,12 +33,15 @@ export default function HomeMock({ serif, sans, live = false }: Props) {
   const [shot, setShot] = useState(false);
   // Test: ?hero=framed puts the photograph inside a frame of the page colour. Full width is the default (Camden 11/30/2026 8:48 PM).
   const [framed, setFramed] = useState(false);
+  // The Pallume Overwatch logo sits on the photograph in place of the set name (Camden 12/07/2026 1:53 PM: "Yes, put it live"). ?logo=0 shows the set name.
+  const [logo, setLogo] = useState(true);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const found = palettes.findIndex((item) => item.key === q.get("p"));
     if (found >= 0) setIndex(found);
     setShot(q.get("shot") === "1");
     setFramed(q.get("hero") === "framed");
+    setLogo(q.get("logo") !== "0");
   }, []);
   const p = palettes[index];
   const { lead, second } = p;
@@ -134,7 +137,12 @@ export default function HomeMock({ serif, sans, live = false }: Props) {
               data-name
               style={{ fontSize: "1em", fontWeight: 400, lineHeight: 0.96, letterSpacing: "-0.01em", color: "#F4F0E8", margin: 0 }}
             >
-              {draft.wordmark}
+              {logo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src="/images/pallume-overwatch-lockup-on-dark.svg" alt="Pallume Overwatch" style={{ display: "block", width: "4.2em", maxWidth: "100%", height: "auto", margin: "0 auto", filter: "drop-shadow(0 2px 24px rgba(8,16,18,0.55))" }} />
+              ) : (
+                draft.wordmark
+              )}
             </h1>
             <p
               className={serif}
