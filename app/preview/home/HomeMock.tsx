@@ -4,7 +4,12 @@ import Image from "next/image";
 import { useEffect, useState, type ReactNode } from "react";
 import { draft, palettes, type Tone } from "./draft";
 
-type Props = { serif: string; sans: string };
+// live: the page is the front page of the site. The stand-in note under the product picture is hidden.
+type Props = { serif: string; sans: string; live?: boolean };
+
+// Where each menu name goes. The names themselves live in draft.ts.
+const navHref: Record<string, string> = { About: "/about", Webinar: "/webinar", Consulting: "/consulting", FAQ: "/faq", Contact: "/contact" };
+const buttonHref = "/webinar";
 
 function hexToRgb(hex: string) {
   const n = parseInt(hex.slice(1), 16);
@@ -21,7 +26,8 @@ function Band({ tone, children, pad = "96px 24px" }: { tone: Tone; children: Rea
 
 // Private mockup: the first sections of the home page, in order, so the
 // palettes can be judged on the page flow and not on one photograph.
-export default function HomeMock({ serif, sans }: Props) {
+export default function HomeMock({ serif, sans, live = false }: Props) {
+  const [menuOpen, setMenuOpen] = useState(false);
   const [index, setIndex] = useState(0);
   // For still captures: ?p=B picks a palette, ?shot=1 fixes the first screen height.
   const [shot, setShot] = useState(false);
@@ -41,8 +47,7 @@ export default function HomeMock({ serif, sans }: Props) {
 
   const button = (tone: Tone) => (
     <a
-      href="#"
-      onClick={(e) => e.preventDefault()}
+      href={buttonHref}
       className={sans}
       style={{
         display: "inline-block",
@@ -64,18 +69,41 @@ export default function HomeMock({ serif, sans }: Props) {
       <nav
         style={{ position: "sticky", top: 0, zIndex: 40, height: "72px", boxSizing: "border-box", padding: "0 24px", display: "flex", justifyContent: "space-between", alignItems: "center", background: dark.bg, borderBottom: `1px solid ${dark.rule}` }}
       >
-        <span className={serif} style={{ fontSize: "32px", lineHeight: 1, letterSpacing: "0.01em", color: "#F4F0E8" }}>
+        <a href="/" className={serif} style={{ fontSize: "32px", lineHeight: 1, letterSpacing: "0.01em", color: "#F4F0E8", textDecoration: "none" }}>
           {draft.wordmark}
-        </span>
+        </a>
         <span className="hidden items-center gap-8 md:flex" style={{ fontSize: "14px", letterSpacing: "0.08em", color: "#F4F0E8" }}>
           {draft.nav.map((item) => (
-            <span key={item}>{item}</span>
+            <a key={item} href={navHref[item] ?? "/"} style={{ color: "#F4F0E8", textDecoration: "none" }}>{item}</a>
           ))}
-          <span style={{ border: `1px solid ${dark.accent}`, color: dark.accent, padding: "8px 16px" }}>{draft.button}</span>
+          <a href={buttonHref} style={{ border: `1px solid ${dark.accent}`, color: dark.accent, padding: "8px 16px", textDecoration: "none" }}>{draft.button}</a>
         </span>
-        <span className="md:hidden" style={{ fontSize: "14px", letterSpacing: "0.08em", color: "#F4F0E8", border: "1px solid rgba(244,240,232,0.4)", padding: "8px 16px" }}>
-          Menu
-        </span>
+        <button
+          type="button"
+          className="md:hidden"
+          aria-expanded={menuOpen}
+          aria-controls="home-menu"
+          onClick={() => setMenuOpen((open) => !open)}
+          style={{ fontSize: "14px", letterSpacing: "0.08em", color: "#F4F0E8", background: "transparent", border: "1px solid rgba(244,240,232,0.4)", padding: "8px 16px", cursor: "pointer", fontFamily: "inherit" }}
+        >
+          {menuOpen ? "Close" : "Menu"}
+        </button>
+        {menuOpen && (
+          <div
+            id="home-menu"
+            className="md:hidden"
+            style={{ position: "absolute", top: "72px", left: 0, right: 0, background: dark.bg, borderBottom: `1px solid ${dark.rule}`, padding: "8px 24px 24px", display: "flex", flexDirection: "column" }}
+          >
+            {draft.nav.map((item) => (
+              <a key={item} href={navHref[item] ?? "/"} style={{ color: "#F4F0E8", textDecoration: "none", fontSize: "18px", padding: "16px 0", borderBottom: `1px solid ${dark.rule}` }}>
+                {item}
+              </a>
+            ))}
+            <a href={buttonHref} style={{ marginTop: "24px", border: `1px solid ${dark.accent}`, color: dark.accent, padding: "16px", textAlign: "center", textDecoration: "none", fontSize: "16px" }}>
+              {draft.button}
+            </a>
+          </div>
+        )}
       </nav>
 
       {/* 1. First screen: the photograph, the name and the tagline. No button here. */}
@@ -227,14 +255,14 @@ export default function HomeMock({ serif, sans }: Props) {
             style={{ objectFit: "cover", objectPosition: "50% 0%" }}
           />
         </div>
-        <p style={{ fontSize: "13px", color: lead.muted, margin: "12px 0 0" }}>{draft.product.placeholder}</p>
+        {!live && <p style={{ fontSize: "13px", color: lead.muted, margin: "12px 0 0" }}>{draft.product.placeholder}</p>}
         <p className={serif} style={{ fontSize: "clamp(24px, 2.8vw, 34px)", fontWeight: 500, lineHeight: 1.3, margin: "48px 0 0", maxWidth: "24em" }}>
           {draft.product.result}
         </p>
       </Band>
 
       {/* 6. Three lists, not one */}
-      <Band tone={second} pad="96px 24px 160px">
+      <Band tone={second} pad={live ? "96px 24px 112px" : "96px 24px 160px"}>
         <h2 className={serif} style={{ fontSize: "clamp(36px, 4.6vw, 60px)", fontWeight: 400, lineHeight: 1.08, margin: 0 }}>
           {draft.lists.headline}
         </h2>
