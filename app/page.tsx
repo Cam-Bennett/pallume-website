@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Cormorant_Garamond, Hanken_Grotesk } from "next/font/google";
 import { site2026 } from "@/content/siteContent";
 import Footer from "@/components/sections/Footer";
@@ -16,7 +17,10 @@ export default function Home() {
   return (
     <>
       <HomeMock serif={cormorant.className} sans={hanken.className} live />
-      <Footer />
+      {/* The footer takes the deep teal of this page (Camden 12/07/2026 1:50 PM). Other pages keep their own footer colour. */}
+      <div style={{ "--night": "#152629", "--line": "#2B4347" } as CSSProperties}>
+        <Footer />
+      </div>
     </>
   );
 }
