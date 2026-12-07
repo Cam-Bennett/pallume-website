@@ -57,19 +57,17 @@ export default function Nav({ overHero = false, heroId }: Props) {
       >
         <a
           href="/"
-          className="font-serif"
+          // The Pallume Overwatch logo, both words every time (Camden 12/07/2026 2:37 PM).
           // Over the hero the hero's own wordmark leads; the nav's appears once it's gone.
           style={{
-            fontSize: "28px",
-            fontWeight: 600,
-            color: "var(--text)",
-            textDecoration: "none",
-            lineHeight: 1,
+            display: "block",
+            lineHeight: 0,
             opacity: solid ? 1 : 0,
             transition: "opacity 200ms ease",
           }}
         >
-          {site2026.hero.wordmark}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/pallume-overwatch-lockup-on-dark.svg" alt="Pallume Overwatch" width={149} height={54} style={{ display: "block", height: "54px", width: "auto" }} />
         </a>
 
         <div className="hidden md:flex items-center" style={{ gap: "32px" }}>

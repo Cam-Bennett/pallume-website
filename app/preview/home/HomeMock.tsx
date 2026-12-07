@@ -81,8 +81,10 @@ export default function HomeMock({ serif, sans, live = false }: Props) {
       <nav
         style={{ position: "sticky", top: 0, zIndex: 40, height: "72px", boxSizing: "border-box", padding: "0 24px", display: "flex", justifyContent: "space-between", alignItems: "center", background: dark.bg, borderBottom: `1px solid ${dark.rule}` }}
       >
-        <a href="/" className={serif} style={{ fontSize: "32px", lineHeight: 1, letterSpacing: "0.01em", color: "#F4F0E8", textDecoration: "none" }}>
-          {draft.wordmark}
+        {/* The Pallume Overwatch logo, both words every time (Camden 12/07/2026 2:37 PM). */}
+        <a href="/" style={{ display: "block", lineHeight: 0 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/pallume-overwatch-lockup-on-dark.svg" alt="Pallume Overwatch" width={149} height={54} style={{ display: "block", height: "54px", width: "auto" }} />
         </a>
         <span className="hidden items-center gap-8 md:flex" style={{ fontSize: "14px", letterSpacing: "0.08em", color: "#F4F0E8" }}>
           {draft.nav.map((item) => (
