@@ -35,6 +35,10 @@ export default function HomeMock({ serif, sans, live = false }: Props) {
   const [framed, setFramed] = useState(false);
   // The Pallume Overwatch logo sits on the photograph in place of the set name (Camden 12/07/2026 1:53 PM: "Yes, put it live"). ?logo=0 shows the set name.
   const [logo, setLogo] = useState(true);
+  // The hero: the ridge picture with the Pallume Overwatch logo in dark ink at the upper right and no tagline
+  // (Camden 12/07/2026 2:12 PM and 2:14 PM: "Yes, make it live"). Picture: Ilia Bronskiy on Unsplash, see IMAGE-LICENSES.md.
+  const [ridge, setRidge] = useState(true);
+  const [place, setPlace] = useState<"ll" | "ur">("ur");
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const found = palettes.findIndex((item) => item.key === q.get("p"));
@@ -42,7 +46,12 @@ export default function HomeMock({ serif, sans, live = false }: Props) {
     setShot(q.get("shot") === "1");
     setFramed(q.get("hero") === "framed");
     setLogo(q.get("logo") !== "0");
-  }, []);
+    if (!live) {
+      // Private page only: ?photo=lake shows the old lake hero, ?place=ll the white logo at the lower left.
+      setRidge(q.get("photo") !== "lake");
+      setPlace(q.get("place") === "ll" ? "ll" : "ur");
+    }
+  }, [live]);
   const p = palettes[index];
   const { lead, second } = p;
   // The top of the page is always dark so the photo and the menu read.
@@ -113,23 +122,47 @@ export default function HomeMock({ serif, sans, live = false }: Props) {
       <header style={{ height: shot ? "664px" : "calc(92vh - 72px)", minHeight: "488px", background: dark.bg, padding: framed ? "clamp(16px, 2.5vw, 32px)" : 0, paddingBottom: 0, boxSizing: "border-box", transition: "padding 240ms ease" }}>
        <div style={{ position: "relative", height: "100%", overflow: "hidden" }}>
         <Image
-          src="/images/hero-dawn-lake.jpg"
+          src={ridge ? "/images/hero-ridge.jpg" : "/images/hero-dawn-lake.jpg"}
           alt=""
           fill
           priority
           quality={90}
           sizes="100vw"
-          style={{ objectFit: "cover", objectPosition: "44% 50%" }}
+          style={{ objectFit: "cover", objectPosition: ridge ? "84% 60%" : "44% 50%" }}
         />
         <div
           aria-hidden="true"
           style={{
             position: "absolute",
             inset: 0,
-            background: `linear-gradient(to bottom, rgba(${hexToRgb(dark.bg)},0.45) 0%, rgba(${hexToRgb(dark.bg)},0.3) 34%, rgba(${hexToRgb(dark.bg)},0.3) 62%, rgba(${hexToRgb(dark.bg)},${framed ? 0.45 : 0.85}) 100%)`,
+            background: ridge
+              ? `linear-gradient(to bottom, rgba(${hexToRgb(dark.bg)},0) 0%, rgba(${hexToRgb(dark.bg)},0) 70%, rgba(${hexToRgb(dark.bg)},0.7) 100%)`
+              : `linear-gradient(to bottom, rgba(${hexToRgb(dark.bg)},0.45) 0%, rgba(${hexToRgb(dark.bg)},0.3) 34%, rgba(${hexToRgb(dark.bg)},0.3) 62%, rgba(${hexToRgb(dark.bg)},${framed ? 0.45 : 0.85}) 100%)`,
           }}
         />
-        <div style={{ position: "absolute", top: "5%", left: 0, right: 0, padding: "0 24px", display: "flex", justifyContent: "center", textAlign: "center" }}>
+        {ridge && (
+          <div
+            style={{
+              position: "absolute",
+              ...(place === "ll"
+                ? { left: "clamp(24px, 5vw, 72px)", bottom: "clamp(32px, 8%, 72px)" }
+                : { right: "clamp(24px, 5vw, 72px)", top: "clamp(24px, 7%, 56px)" }),
+              fontSize: "clamp(60px, 8.6vw, 116px)",
+              maxWidth: "calc(100% - 48px)",
+            }}
+          >
+            <h1 style={{ margin: 0, fontSize: "1em", lineHeight: 1 }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={place === "ll" ? "/images/pallume-overwatch-lockup-on-dark.svg" : "/images/pallume-overwatch-lockup-on-light.svg"}
+                alt="Pallume Overwatch"
+                style={{ display: "block", width: "4.2em", maxWidth: "100%", height: "auto", filter: place === "ll" ? "drop-shadow(0 2px 20px rgba(8,16,18,0.6))" : "none" }}
+              />
+            </h1>
+            {/* No tagline on the ridge picture (Camden 12/07/2026 2:12 PM: "I don't even want 'Clarity for your business.'"). */}
+          </div>
+        )}
+        <div style={{ position: "absolute", top: "5%", left: 0, right: 0, padding: "0 24px", display: ridge ? "none" : "flex", justifyContent: "center", textAlign: "center" }}>
           {/* One type size drives both lines, so the tagline stays as wide as the name at every screen width. */}
           <div data-lockup style={{ textShadow: "0 2px 32px rgba(8,16,18,0.55)", fontSize: "clamp(90px, 13.5vw, 180px)" }}>
             <h1
