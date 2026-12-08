@@ -1500,7 +1500,7 @@ export const setupPage = {
     contact: { label: "the contact form", href: "/consulting#contact" },
   },
 
-  headline: ["Set up Overwatch.", "Two steps, on your Mac."],
+  headline: ["Set up Overwatch.", "Three steps, on your Mac."],
   intro: [
     "Keep this page open beside Claude. Your key is in the email that sent you here.",
   ],
@@ -1621,6 +1621,21 @@ export const setupPage = {
       ifNot: [
         "Still wrong? Send a message through {{contact}} and say which step you're on.",
       ],
+    },
+    // D-637 (Camden 12/07/2026 1:42 PM and 7:01 PM): users learn to set Auto early. The label "Auto" is INFERRED; his next live test confirms it.
+    {
+      id: "auto",
+      heading: "Step 3. Turn on Auto",
+      groups: [
+        {
+          steps: [
+            "Click the mode selector in the row under the typing box. Click **Auto**.",
+          ],
+        },
+      ],
+      slots: [],
+      camden: [],
+      done: "**Done when** the selector says Auto.",
     },
   ],
 
