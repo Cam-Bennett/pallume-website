@@ -219,7 +219,7 @@ export default function HomeMock({ serif, sans, live = false }: Props) {
             <div style={{ position: "relative", aspectRatio: "4 / 5", border: `1px solid ${lead.rule}` }}>
               <Image
                 src="/images/camden-headshot.jpg"
-                alt="Camden Bennett, founder of Pallume"
+                alt="Camden Bennett, founder of Pallume Overwatch"
                 fill
                 sizes="(min-width: 768px) 400px, 240px"
                 style={{ objectFit: "cover", objectPosition: "50% 20%" }}

@@ -5,18 +5,18 @@ import SectionWrapper from "@/components/ui/SectionWrapper";
 import { privacyPolicy } from "@/content/siteContent";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Pallume",
+  title: "Privacy Policy — Pallume Overwatch",
   description:
-    "Pallume privacy policy. How we collect, use, and protect your information. Your data is never sold.",
+    "Pallume Overwatch privacy policy. How we collect, use, and protect your information. Your data is never sold.",
   alternates: {
     canonical: "https://pallume.com/privacy-policy",
   },
   openGraph: {
-    title: "Privacy Policy — Pallume",
+    title: "Privacy Policy — Pallume Overwatch",
     description:
-      "Pallume privacy policy. How we collect, use, and protect your information. Your data is never sold.",
+      "Pallume Overwatch privacy policy. How we collect, use, and protect your information. Your data is never sold.",
     url: "https://pallume.com/privacy-policy",
-    siteName: "Pallume",
+    siteName: "Pallume Overwatch",
     type: "website",
   },
 };

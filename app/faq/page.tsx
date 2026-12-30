@@ -10,7 +10,7 @@ import { pageMeta, breadcrumb, JsonLd } from "@/lib/metadata";
 const faqLabel = site2026.nav.links.find((l) => l.href === "/faq")?.label ?? "FAQ";
 
 export const metadata = pageMeta({
-  title: `${faqLabel} — Pallume`,
+  title: `${faqLabel} — Pallume Overwatch`,
   description: site2026.meta.description,
   path: "/faq",
 });

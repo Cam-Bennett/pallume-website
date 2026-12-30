@@ -4,18 +4,18 @@ import Footer from "@/components/sections/Footer";
 import SectionWrapper from "@/components/ui/SectionWrapper";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Pallume",
+  title: "Terms of Service — Pallume Overwatch",
   description:
     "Terms of service for Pallume AI execution system and coaching services.",
   alternates: {
     canonical: "https://pallume.com/terms-of-service",
   },
   openGraph: {
-    title: "Terms of Service — Pallume",
+    title: "Terms of Service — Pallume Overwatch",
     description:
       "Terms of service for Pallume AI execution system and coaching services.",
     url: "https://pallume.com/terms-of-service",
-    siteName: "Pallume",
+    siteName: "Pallume Overwatch",
     type: "website",
   },
 };

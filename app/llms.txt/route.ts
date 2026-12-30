@@ -11,7 +11,7 @@ function build() {
   const navLabel = (href: string, fallback: string) => s.nav.links.find((l) => l.href === href)?.label ?? fallback;
 
   const lines = [
-    "# Pallume",
+    "# Pallume Overwatch",
     "",
     `> ${s.meta.description}`,
     "",

@@ -4,7 +4,7 @@
 // page copy. Approved words live in content/siteContent.ts (Productization).
 
 export const draft = {
-  wordmark: "Pallume",
+  wordmark: "Pallume Overwatch",
   tagline: "Clarity for your business.",
   button: "Send me the date",
   // The webinar section sits right under the founder's note (Camden 11/29/2026 9:07 AM).
@@ -20,7 +20,7 @@ export const draft = {
     paragraphs: [
       "If you reach the end of the day exhausted with too little to show for it, if your task list paralyzes you instead of guiding you, if you treat everything as urgent and nothing that matters moves, I was exactly where you are.",
       "So I built Overwatch to solve these problems for myself. It's a system that decides what matters and what doesn't, and tracks everything for you. Since I built it, I don't wonder where to start my day. It's not just where my day starts. It's where I work all day.",
-      "I founded Pallume to share it with you.",
+      "I founded Pallume Overwatch to share it with you.",
     ],
     signature: "Camden Bennett, founder",
   },
