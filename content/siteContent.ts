@@ -1008,7 +1008,7 @@ export const theWork = {
 
 export const site2026 = {
   meta: {
-    title: "Pallume — Clarity for your business",
+    title: "Pallume Overwatch — Clarity for your business",
     description:
       "A journal that reads what gets in your way, and a system that fixes it, running in Claude on your own computer. Plus fixed-scope consulting for problems worth solving properly.",
   },
@@ -1028,7 +1028,7 @@ export const site2026 = {
   // FirstLightHero: the image and the wordmark only. The tagline stays off the
   // hero for now (D-50 note, 10/11/2026).
   hero: {
-    wordmark: "Pallume",
+    wordmark: "Pallume Overwatch", // both words, everywhere on the page (Camden 12/30/2026 2:29 PM, "Yes, both words"; D-665)
     imageAlt: "A person seated on a granite outcrop before dawn, a lantern lit beside them, fog over a mountain lake below.",
   },
 
@@ -1127,7 +1127,7 @@ export const site2026 = {
   // Webinar-Page-Drafts-2026-11-17.md. The form is not wired to any list yet (email service not chosen).
   webinarPage: {
     meta: {
-      title: "The cure for your overwhelm | Pallume",
+      title: "The cure for your overwhelm | Pallume Overwatch",
       description: "A live session: watch Overwatch knock out a full task list in about 15 minutes. Leave your email for the date.",
     },
     headline: "The cure for your overwhelm.*",
@@ -1174,7 +1174,7 @@ export const site2026 = {
       { q: "Is it a subscription?", a: "No. You buy it once. Your Claude plan is the only other cost, and you pay Anthropic directly." },
       { q: "Can I get my money back?", a: "If it's not for you, ask within 21 days and you get your money back." },
     ],
-    tagline: "Pallume. Clarity for your business.",
+    tagline: "Pallume Overwatch. Clarity for your business.",
     footnote: "*Results vary with effort.",
   },
 
@@ -1226,7 +1226,7 @@ export const site2026 = {
     from: "From chaos…",
     to: "to clarity.", // lower case (Camden 11/21/2026 5:24 PM, "Keep lower case for \"to clarity.\""); applied 11/22/2026
     // Screen readers get one heading for the whole sequence.
-    heading: "From chaos to clarity. Pallume.",
+    heading: "From chaos to clarity. Pallume Overwatch.",
     scrollHint: "Scroll",
   },
 
@@ -1309,7 +1309,7 @@ export const site2026 = {
     headline: ["Some problems are worth solving properly.", "Those are the ones I take."],
     paragraphs: [
       "It's problem-first work: I listen, figure out what's actually wrong, and solve it. Fixed scope, fixed fee, and a defined end. No retainer, because a retainer pays me for time, not for the result.",
-      "It fits problems worth at least $50,000 to the business. The fee is set in the conversation, once the problem is clear.",
+      "The fee is set in the conversation, once the problem is clear.", // the $50,000 line removed (Camden 12/30/2026 2:30 PM; D-664)
     ],
     // Was "paths"; path language is retired. Three starting points, not three offers.
     startingPoints: [
@@ -1325,7 +1325,7 @@ export const site2026 = {
     moreLabel: "More about me", // home link to /about (Camden 11/22/2026 12:56 PM)
     name: "Camden Bennett",
     imageSrc: "/images/camden-headshot.jpg",
-    imageAlt: "Camden Bennett, founder of Pallume",
+    imageAlt: "Camden Bennett, founder of Pallume Overwatch",
     paragraphs: [
       "Fifteen years in the Navy, first as a diver, then as an intelligence officer. Both jobs run on accurate information, read clearly and acted on. Then I came home to Wyoming and ran the top-producing brokerage in Sublette County, with my time finally my own, and found out what reactive mode really costs.",
       "I built the system for myself first. I run it every morning on my own business, and every part of Pallume Overwatch ran on my real work before anyone else saw it.",
@@ -1342,7 +1342,7 @@ export const site2026 = {
 
   // Rule 8 of the Voice Signature: the tagline closes everything.
   footer: {
-    tagline: "Pallume. Clarity for your business.",
+    tagline: "Pallume Overwatch. Clarity for your business.",
     // D-447 (Camden 11/20/2026 11:27 AM, "Yes, form only"; applies D-220): the contact form is the one route.
     // The address stays live and forwarding; it is not shown on the site.
     contact: { label: "Questions? Use the contact form", href: "/contact" },
@@ -1354,7 +1354,7 @@ export const site2026 = {
 
   about: {
     meta: {
-      title: "About Camden Bennett — Pallume",
+      title: "About Camden Bennett — Pallume Overwatch",
       description:
         "Navy diver and intelligence officer, Wyoming real estate broker, and the first user of every part of Pallume Overwatch.",
     },
@@ -1368,8 +1368,8 @@ export const site2026 = {
 
   consultingPage: {
     meta: {
-      title: "Consulting — Pallume",
-      description: "Fixed-scope, fixed-fee work on business problems worth at least $50,000, with a defined end."
+      title: "Consulting — Pallume Overwatch",
+      description: "Fixed-scope, fixed-fee work on business problems, with a defined end."
     },
     applyNote: "Applications are read by me, not a funnel.",
   },
@@ -1379,7 +1379,7 @@ export const site2026 = {
   // part of the approved words; they reuse the headline and line 1.
   contactPage: {
     meta: {
-      title: "Write to me — Pallume",
+      title: "Write to me — Pallume Overwatch",
       description:
         "Own Overwatch or still deciding, this form comes straight to me. No phone, no help desk, nobody else reading it.",
     },
@@ -1473,7 +1473,7 @@ export const site2026 = {
 // DRAFT for Camden's review (10/30/2026). Public copy: his wording governs.
 export const setupPage = {
   meta: {
-    title: "Set up Overwatch — Pallume",
+    title: "Set up Pallume Overwatch",
     description: "Setup steps for Overwatch.",
   },
 
@@ -1644,5 +1644,5 @@ export const setupPage = {
   typedLineSummary: "What the step 1 line asks Claude to do",
 
   // Voice Signature rule 8: the tagline closes everything.
-  tagline: "Pallume. Clarity for your business.",
+  tagline: "Pallume Overwatch. Clarity for your business.",
 } as const;
